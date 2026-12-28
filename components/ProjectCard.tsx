@@ -1,6 +1,7 @@
 import { ArrowUpRight, Layers3 } from "lucide-react";
 import type { Project } from "@/lib/portfolio";
 
+// Inline SVG GitHub icon (lucide-react removed brand icons in newer versions)
 function GitHubIcon({ size = 14 }: { size?: number }) {
   return (
     <svg

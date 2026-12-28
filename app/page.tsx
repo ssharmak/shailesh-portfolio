@@ -132,7 +132,7 @@ export default function Home() {
 
         {/* HIGHLIGHTS */}
         <section className="stats-strip" aria-label="Highlights">
-          <div className="shell stats-grid">
+          <div className="stats-grid">
             {highlights.map((item) => (
               <div className="stat" key={item.label}>
                 <strong>{item.value}</strong>
@@ -232,7 +232,7 @@ export default function Home() {
         <section className="section shell" id="experience">
           <SectionHeading
             eyebrow="MY JOURNEY"
-            title="Experience & education."
+            title="Experience & Education."
             description="My professional experience so far, alongside the academic foundation that got me started."
           />
 

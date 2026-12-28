@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { Terminal } from "lucide-react";
 
+// Animated terminal card: waits 1.5s after showing a command before displaying output,
+// then waits 3.0s before advancing to the next command.
 export default function TerminalPanel({
   currentFocus,
 }: {

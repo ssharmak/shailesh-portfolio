@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { DM_Mono, DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 
+// Load Google Fonts via next/font for zero layout shift and automatic optimization
 const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -33,9 +35,6 @@ export const metadata: Metadata = {
     description: "Backend-focused Full-Stack Developer",
     type: "website",
   },
-  other: {
-    "darkreader-lock": "",
-  },
 };
 
 export default function RootLayout({
@@ -49,7 +48,10 @@ export default function RootLayout({
       className={`${dmSans.variable} ${dmMono.variable} ${manrope.variable}`}
       suppressHydrationWarning
     >
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

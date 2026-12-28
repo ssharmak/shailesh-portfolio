@@ -1,3 +1,4 @@
+// Reusable heading block used at the top of each portfolio section
 type Props = {
   eyebrow: string;
   title: string;

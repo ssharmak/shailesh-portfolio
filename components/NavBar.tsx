@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const links = [
   ["About", "#about"],
@@ -11,6 +12,8 @@ const links = [
   ["Contact", "#contact"],
 ] as const;
 
+// Sticky top navigation bar with scroll-aware backdrop, mobile menu, and theme toggle.
+// `resumeUrl` is passed from the server so it stays sourced from `.env`.
 export default function NavBar({ resumeUrl }: { resumeUrl: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -51,15 +54,18 @@ export default function NavBar({ resumeUrl }: { resumeUrl: string }) {
           ) : null}
         </div>
 
-        <button
-          type="button"
-          className="menu-toggle"
-          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((prev) => !prev)}
-        >
-          {open ? <X size={21} /> : <Menu size={21} />}
-        </button>
+        <div className="nav-actions">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((prev) => !prev)}
+          >
+            {open ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
       </nav>
     </header>
   );
