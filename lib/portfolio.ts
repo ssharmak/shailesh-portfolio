@@ -171,7 +171,7 @@ export const skills = [
   },
   {
     group: "Frontend",
-    items: ["React.js", "React Native", "Expo", "Tailwind CSS"],
+    items: ["React.js", "React Native"],
   },
   {
     group: "Databases",
@@ -191,7 +191,12 @@ export const skills = [
   },
 ];
 
-export const currentlyLearning = (process.env.CURRENTLY_LEARNING ?? "")
-  .split(",")
-  .map((item) => item.trim())
-  .filter(Boolean);
+export const showCurrentLearning =
+  process.env.SHOW_CURRENT_LEARNING?.toLowerCase() === "true";
+
+export const currentlyLearning = showCurrentLearning
+  ? (process.env.CURRENTLY_LEARNING ?? "")
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean)
+  : [];

@@ -7,6 +7,7 @@ import {
   GraduationCap,
   Mail,
   MapPin,
+  Phone,
   Send,
   Sparkles,
 } from "lucide-react";
@@ -63,7 +64,7 @@ export default function Home() {
               <a
                 className="button button-secondary"
                 href={`mailto:${profile.email}?subject=${encodeURIComponent(
-                  "Let's connect"
+                  "Let's connect",
                 )}`}
               >
                 Get in touch
@@ -163,11 +164,13 @@ export default function Home() {
                 readable code, clear API contracts, and sensible data models.
               </p>
 
-              <div className="about-callout">
-                <Code2 size={19} />
-                <span>Current learning path</span>
-                <strong>{currentlyLearning.join(" · ")}</strong>
-              </div>
+              {currentlyLearning.length > 0 ? (
+                <div className="about-callout">
+                  <Code2 size={19} />
+                  <span>Current learning path</span>
+                  <strong>{currentlyLearning.join(" · ")}</strong>
+                </div>
+              ) : null}
             </div>
 
             <div className="about-side">
@@ -352,10 +355,10 @@ export default function Home() {
             <a
               className="button button-primary"
               href={`mailto:${profile.email}?subject=${encodeURIComponent(
-                "Let's connect"
+                "Let's connect",
               )}`}
             >
-              Say hello
+              Say Hello
               <Send size={15} />
             </a>
 
@@ -364,6 +367,12 @@ export default function Home() {
                 <Mail size={15} />
                 {profile.email}
               </a>
+              {profile.phone ? (
+                <a href={`tel:${profile.phone.replace(/\s+/g, "")}`}>
+                  <Phone size={15} />
+                  {profile.phone}
+                </a>
+              ) : null}
               <a
                 href={profile.linkedin}
                 target="_blank"
