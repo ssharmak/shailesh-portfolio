@@ -11,6 +11,7 @@ import {
   Send,
   Sparkles,
 } from "lucide-react";
+import ContactForm from "@/components/ContactForm";
 import NavBar from "@/components/NavBar";
 import SectionHeading from "@/components/SectionHeading";
 import TerminalPanel from "@/components/TerminalPanel";
@@ -341,54 +342,60 @@ export default function Home() {
         <section className="contact-section shell" id="contact">
           <div className="contact-card">
             <div className="contact-orb" aria-hidden="true" />
-            <span className="eyebrow">HAVE A ROLE OR PROJECT IN MIND?</span>
-            <h2>
-              Let&apos;s build
-              <br />
-              <span>something useful.</span>
-            </h2>
-            <p>
-              I&apos;m currently exploring backend and full-stack developer
-              opportunities. If you think there could be a fit, I&apos;d be
-              happy to connect.
-            </p>
-            <a
-              className="button button-primary"
-              href={`mailto:${profile.email}?subject=${encodeURIComponent(
-                "Let's connect",
-              )}`}
-            >
-              Say Hello
-              <Send size={15} />
-            </a>
-
-            <div className="contact-details">
-              <a href={`mailto:${profile.email}`}>
-                <Mail size={15} />
-                {profile.email}
-              </a>
-              {profile.phone ? (
-                <a href={`tel:${profile.phone.replace(/\s+/g, "")}`}>
-                  <Phone size={15} />
-                  {profile.phone}
+            <div className="contact-layout">
+              <div className="contact-copy">
+                <span className="eyebrow">HAVE A ROLE OR PROJECT IN MIND?</span>
+                <h2>
+                  Let&apos;s build
+                  <br />
+                  <span>something useful.</span>
+                </h2>
+                <p>
+                  I&apos;m currently exploring backend and full-stack developer
+                  opportunities. If you think there could be a fit, I&apos;d be
+                  happy to connect.
+                </p>
+                <a
+                  className="button button-secondary"
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent(
+                    "Let's connect",
+                  )}`}
+                >
+                  Say Hello
+                  <Send size={15} />
                 </a>
-              ) : null}
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn
-                <ArrowUpRight size={13} />
-              </a>
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-                <ArrowUpRight size={13} />
-              </a>
+
+                <div className="contact-details">
+                  <a href={`mailto:${profile.email}`}>
+                    <Mail size={15} />
+                    {profile.email}
+                  </a>
+                  {profile.phone ? (
+                    <a href={`tel:${profile.phone.replace(/\s+/g, "")}`}>
+                      <Phone size={15} />
+                      {profile.phone}
+                    </a>
+                  ) : null}
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn
+                    <ArrowUpRight size={13} />
+                  </a>
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                    <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </div>
+
+              <ContactForm />
             </div>
           </div>
         </section>
